@@ -1,0 +1,133 @@
+:host { display: block; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.title .h {
+  font-weight: 800;
+  font-size: 16px;
+}
+.title .s {
+  opacity: 0.75;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search {
+  flex: 1;
+  min-width: 280px;
+  max-width: 420px;
+  color: white;
+}
+
+.table-wrap {
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+
+table {
+  width: 100%;
+  background: transparent;
+}
+
+th, td {
+  color: #fff;
+}
+
+::ng-deep .mat-mdc-paginator {
+  background: transparent;
+  color: #fff;
+}
+
+::ng-deep .mat-mdc-paginator,
+::ng-deep .mat-mdc-paginator-outer-container,
+::ng-deep .mat-mdc-paginator-container {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+::ng-deep .mat-mdc-select-value,
+::ng-deep .mat-mdc-select-arrow,
+::ng-deep .mat-mdc-paginator-icon {
+  color: #fff !important;
+}
+
+/* Input Buscar: hacerlo dark y legible */
+::ng-deep .search .mdc-text-field--outlined {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+::ng-deep .search .mdc-notched-outline__leading,
+::ng-deep .search .mdc-notched-outline__notch,
+::ng-deep .search .mdc-notched-outline__trailing {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+::ng-deep .search .mdc-text-field__input {
+  color: #fff !important;
+  caret-color: #fff !important;
+}
+
+::ng-deep .search .mdc-floating-label {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+::ng-deep .search .mdc-text-field--focused .mdc-notched-outline__leading,
+::ng-deep .search .mdc-text-field--focused .mdc-notched-outline__notch,
+::ng-deep .search .mdc-text-field--focused .mdc-notched-outline__trailing {
+  border-color: rgba(0, 191, 255, 0.55) !important;
+}
+
+::ng-deep .search .mat-mdc-form-field-hint {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Flechas del paginator (SVG) en dark */
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button {
+  color: rgba(255,255,255,0.85) !important;
+}
+
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  background: rgba(255,255,255,0.12) !important;
+}
+
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button:disabled {
+  color: rgba(255,255,255,0.30) !important;
+}
+
+/* ✅ Paginator dark: fuerza color de íconos MDC (flechas) */
+::ng-deep .mat-mdc-paginator {
+  --mdc-icon-button-icon-color: rgba(255, 255, 255, 0.90);
+  --mdc-icon-button-disabled-icon-color: rgba(255, 255, 255, 0.30);
+}
+
+/* Por si el SVG no respeta la variable en tu build */
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button svg {
+  fill: rgba(255, 255, 255, 0.90) !important;
+}
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button:disabled svg {
+  fill: rgba(255, 255, 255, 0.30) !important;
+}
+
+::ng-deep .mat-mdc-footer-row {
+  background: rgba(0,0,0,0.12);
+}
+
+::ng-deep .mat-mdc-footer-cell {
+  font-weight: 800;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  color: #fff;
+}

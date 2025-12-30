@@ -1,0 +1,32 @@
+<h3 class="kpi-title">{{ title }}</h3>
+
+<div class="kpi-grid">
+  @for (kpi of kpis; track kpi.label) {
+    <div class="kpi-card modern">
+      <div class="kpi-top">
+        <div class="kpi-icon">{{ kpi.icon }}</div>
+
+        <div class="kpi-meta">
+          <div class="kpi-label">{{ kpi.label }}</div>
+          <div class="kpi-value">{{ kpi.value }}</div>
+        </div>
+
+        @if (kpi.delta !== undefined) {
+          <div class="kpi-delta" [class.neg]="kpi.delta < 0">
+            {{ kpi.delta >= 0 ? '▲' : '▼' }}
+            {{ (kpi.delta < 0 ? -kpi.delta : kpi.delta) | number:'1.0-1' }}%
+          </div>
+        }
+      </div>
+
+      @if (isBrowser && kpi.spark?.length) {
+        <apx-chart
+          [series]="[{ name: kpi.label, data: kpi.spark }]"
+          [chart]="{ type: 'line', height: 60, sparkline: { enabled: true }, background: 'transparent', toolbar: { show: false } }"
+          [stroke]="{ curve: 'smooth', width: 3 }"
+          [tooltip]="{ enabled: false, theme: 'dark' }"
+        ></apx-chart>
+      }
+    </div>
+  }
+</div>

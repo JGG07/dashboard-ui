@@ -1,0 +1,70 @@
+<div class="header">
+  <section>
+    <h3 class="kpi-title">{{ titleKpi }}</h3>
+  </section>
+
+  <div class="actions">
+    <mat-form-field appearance="outline" class="search">
+      <mat-label>Buscar</mat-label>
+      <input matInput #q (input)="applyFilter(q.value)" />
+      <mat-hint>Ej. “presupuesto”…</mat-hint>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="exportCSV()">
+      <mat-icon>download</mat-icon>
+      Exportar
+    </button>
+  </div>
+</div>
+
+<div class="content">
+  <!-- Columna izquierda: tabla + paginator -->
+  <div class="left">
+    <div class="table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        <ng-container matColumnDef="reason">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Razón</th>
+          <td mat-cell *matCellDef="let r">{{ r.reason }}</td>
+          <td mat-footer-cell *matFooterCellDef class="total-label">Total</td>
+        </ng-container>
+
+        <ng-container matColumnDef="deals">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Tratos</th>
+          <td mat-cell *matCellDef="let r">{{ r.deals }}</td>
+          <td mat-footer-cell *matFooterCellDef class="total-value">{{ totalDealsAll }}</td>
+
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
+
+      </table>
+    </div>
+
+    <mat-paginator
+      [pageSize]="6"
+      [pageSizeOptions]="[6, 10, 15]"
+    ></mat-paginator>
+  </div>
+
+  <!-- Columna derecha: donut -->
+  <div class="donut">
+    @if (isBrowser && donutOptions) {
+      <apx-chart
+        [series]="donutOptions.series!"
+        [chart]="donutOptions.chart!"
+        [labels]="donutOptions.labels!"
+        [legend]="donutOptions.legend!"
+        [dataLabels]="donutOptions.dataLabels!"
+        [plotOptions]="donutOptions.plotOptions!"
+        [tooltip]="donutOptions.tooltip!"
+        [responsive]="donutOptions.responsive!"
+      ></apx-chart>
+    } @else {
+      <div class="chart-skeleton">Cargando…</div>
+    }
+  </div>
+</div>
+

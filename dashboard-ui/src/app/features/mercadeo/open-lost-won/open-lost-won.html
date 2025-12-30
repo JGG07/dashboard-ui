@@ -1,0 +1,29 @@
+<div class="toolbar">
+  <section>
+    <h3 class="kpi-title">{{ titleKpi }}</h3>
+  </section>
+  <mat-button-toggle-group
+    [value]="mode"
+    (valueChange)="onModeChange($event)"
+    class="toggle"
+    appearance="standard"
+  >
+    <mat-button-toggle value="count">Conteo</mat-button-toggle>
+    <mat-button-toggle value="percent">%</mat-button-toggle>
+  </mat-button-toggle-group>
+</div>
+
+<apx-chart
+  [series]="series"
+  [chart]="chart"
+  [plotOptions]="plotOptions"
+  [dataLabels]="dataLabels"
+  [xaxis]="xaxis"
+  [yaxis]="yaxis"
+  [legend]="legend"
+  [grid]="grid"
+  [stroke]="stroke"
+  [tooltip]="tooltip"
+  [fill]="fill"
+  [colors]="colors"
+></apx-chart>

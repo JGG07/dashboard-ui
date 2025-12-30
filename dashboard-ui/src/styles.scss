@@ -1,0 +1,261 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* You can add global styles to this file, and also import other style files */
+
+.kpi-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding: 12px 12px;
+  width: 98%;
+  color: #ffffff;
+  background: rgba(191, 189, 189, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+}
+
+@import "flatpickr/dist/flatpickr.min.css";
+
+/* ====== Controls para filtros en navbar ====== */
+
+:host ::ng-deep .nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap; /* si quieres 1 sola línea, te lo ajusto */
+}
+
+:host ::ng-deep .nav-control {
+  min-width: 240px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: var(--text);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+
+  &:focus-within {
+    border-color: rgba(98, 255, 184, 0.45);
+    box-shadow: 0 0 0 4px rgba(98, 255, 184, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  input, select {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  input[type="date"] {
+    color-scheme: dark;
+  }
+}
+
+/* Para que tus <span> “Select fuente(s)” se vean como placeholder mientras conectas los multiselect */
+:host ::ng-deep .nav-control > span {
+  width: 100%;
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+/* Botones */
+:host ::ng-deep .nav-btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  &:active { transform: translateY(1px); }
+}
+
+:host ::ng-deep .nav-btn--primary {
+  border: none;
+  color: #06110c;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(98, 255, 184, 0.95), rgba(67, 198, 255, 0.90));
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+
+  &:hover { filter: brightness(1.05); }
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-control {
+  min-width: 240px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: var(--text);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+
+  &:focus-within {
+    border-color: rgba(98, 255, 184, 0.45);
+    box-shadow: 0 0 0 4px rgba(98, 255, 184, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  input, select {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  /* Para que el datepicker se vea dark también */
+  input[type="date"] {
+    color-scheme: dark;
+  }
+
+  ::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* Dropdown panel (para tus multiselect con checkboxes) */
+.nav-dropdown {
+  background: rgba(15, 21, 26, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+  padding: 10px;
+}
+
+/* Checkbox “bonito” (sin depender de libs) */
+.nav-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.03);
+    position: relative;
+  }
+
+  input[type="checkbox"]:checked {
+    background: rgba(98, 255, 184, 0.18);
+    border-color: rgba(98, 255, 184, 0.55);
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 3px;
+    width: 5px;
+    height: 9px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(42deg);
+  }
+
+  .label {
+    color: var(--text);
+    font-size: 14px;
+  }
+}
+
+.nav-btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  &:active { transform: translateY(1px); }
+}
+
+.nav-btn--primary {
+  border: none;
+  color: #06110c;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(98, 255, 184, 0.95), rgba(67, 198, 255, 0.90));
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+
+  &:hover {
+    filter: brightness(1.05);
+  }
+
+
+}

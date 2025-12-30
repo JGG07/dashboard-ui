@@ -1,0 +1,69 @@
+<header class="nav">
+  <div class="nav__left">
+    <button
+      class="icon-btn"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-label="Abrir menú"
+    >
+      <span class="hamburger" [class.hamburger--open]="isMenuOpen()"></span>
+    </button>
+
+    <a class="brand" routerLink="/inicio" aria-label="SATORI">
+      <div class="brand__logo">
+        <span class="brand__name">SATORI</span>
+        <span class="brand__sub">SANTA FE LIVING</span>
+      </div>
+      <span class="brand__accent"></span>
+    </a>
+
+    @if (navbar.title()) {
+      <div class="view-title">{{ navbar.title() }}</div>
+    }
+  </div>
+
+  <div class="nav__right">
+    <!-- Aquí se inyectan filtros/acciones desde cada feature -->
+    @if (navbar.actionsTpl()) {
+      <ng-container [ngTemplateOutlet]="navbar.actionsTpl()!"></ng-container>
+    }
+  </div>
+</header>
+
+<!-- Overlay -->
+<div class="overlay" [class.overlay--show]="isMenuOpen()" (click)="closeMenu()"></div>
+
+<!-- Drawer -->
+<aside class="drawer" [class.drawer--open]="isMenuOpen()">
+  <div class="drawer__head">
+    <div class="drawer__brand">
+      <div class="drawer__name">SATORI</div>
+      <div class="drawer__sub">Dashboard</div>
+    </div>
+
+    <button class="icon-btn icon-btn--ghost" type="button" (click)="closeMenu()" aria-label="Cerrar menú">
+      ✕
+    </button>
+  </div>
+
+  <nav class="drawer__nav">
+    @for (item of navItems; track item.route) {
+      <a
+        class="drawer__link"
+        [routerLink]="item.route"
+        routerLinkActive="drawer__link--active"
+      >
+        <span class="drawer__icon" [attr.data-icon]="item.icon"></span>
+        <span class="drawer__label">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="drawer__footer">
+    <div class="chip chip--soft">
+      <span class="dot"></span>
+      Conectado
+    </div>
+  </div>
+</aside>

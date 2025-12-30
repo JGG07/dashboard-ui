@@ -1,0 +1,73 @@
+<section class="page">
+
+  <ng-template #navActions>
+    <div class="nav-controls">
+      <!-- Envuelve tus inputs/controles existentes -->
+      <div class="nav-control">
+        <!-- tu multiselect fuentes -->
+        <!-- ejemplo: <app-multiselect ...> -->
+        <span>Select fuente(s)</span>
+      </div>
+
+      <div class="nav-control">
+        <!-- tu multiselect asesores -->
+        <span>Select asesor(es)</span>
+      </div>
+
+      <div class="nav-control" style="min-width: 260px;">
+        <input
+          type="text"
+          placeholder="Rango de fechas (dd/mm/aaaa — dd/mm/aaaa)"
+          readonly
+          appDateRangePicker
+          (rangeChange)="onRangeChange($event)"
+        />
+      </div>
+
+      <button
+        class="nav-btn nav-btn--primary"
+        type="button"
+        (click)="applyFilters()"
+        [disabled]="!dateStart || !dateEnd"
+      >
+        Filtrar
+      </button>
+    </div>
+  </ng-template>
+
+
+  <!-- Sección 1: KPIs -->
+  <div class="section">
+    <div class="card">
+      <app-kpi-cards [title]="titleKpi1" [kpis]="kpis"></app-kpi-cards>
+    </div>
+
+    <div class="card chart-card">
+      <app-kpi-line-chart [lineChartOptions]="lineChartOptions"></app-kpi-line-chart>
+    </div>
+  </div>
+
+  <!-- Sección 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-subtitle">Fuentes, razones y campañas</div>
+    </div>
+
+    <!-- Tabla full width -->
+    <div class="card">
+      <app-sources-table></app-sources-table>
+    </div>
+
+    <div class="card">
+      <app-reasons-donut></app-reasons-donut>
+    </div>
+
+    <div class="card">
+      <app-open-lost-won></app-open-lost-won>
+    </div>
+
+    <div class="card">
+      <app-campaigns-table></app-campaigns-table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+@if (isBrowser && lineChartOptions) {
+  <apx-chart
+    [series]="lineChartOptions.series!"
+    [chart]="lineChartOptions.chart!"
+    [xaxis]="lineChartOptions.xaxis!"
+    [yaxis]="lineChartOptions.yaxis!"
+    [stroke]="lineChartOptions.stroke!"
+    [dataLabels]="lineChartOptions.dataLabels!"
+    [tooltip]="lineChartOptions.tooltip!"
+    [legend]="lineChartOptions.legend!"
+    [grid]="lineChartOptions.grid!"
+  ></apx-chart>
+} @else {
+  <div class="chart-skeleton">Cargando gráfica…</div>
+}

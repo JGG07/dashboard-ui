@@ -1,0 +1,187 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #323339;
+  color: #ffffff;
+  padding: 24px 18px 40px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.kpi-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.kpi-card.modern {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  padding: 12px 14px;
+  backdrop-filter: blur(8px);
+  transition: transform .15s ease, border-color .15s ease;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-column: span 3;
+}
+
+.kpi-card.modern:nth-child(n + 5) {
+  grid-column: span 4;
+}
+
+.kpi-card.modern:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.kpi-top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 18px;
+}
+
+.kpi-meta .kpi-label {
+  opacity: 0.9;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+.kpi-meta .kpi-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.kpi-delta {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(46, 204, 113, 0.18);
+  border: 1px solid rgba(46, 204, 113, 0.35);
+  color: #eafff3;
+  white-space: nowrap;
+}
+
+.kpi-delta.neg {
+  background: rgba(231, 76, 60, 0.18);
+  border: 1px solid rgba(231, 76, 60, 0.35);
+  color: #ffeceb;
+}
+
+/* Apex dentro de las cards (sparklines) */
+.kpi-card apx-chart {
+  display: block;
+  width: 100%;
+}
+
+/* Card grande para la gráfica principal */
+.chart-card {
+  margin: 18px auto 0;
+  background: #1f1d1c;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.chart-skeleton {
+  height: 420px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.section {
+  margin-top: 18px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.section-subtitle {
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+.card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.card + .card {
+  margin-top: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.placeholder {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  opacity: 0.75;
+}
+
+@media (max-width: 980px) {
+  .kpi-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .kpi-card.modern,
+  .kpi-card.modern:nth-child(n + 5) {
+    grid-column: span 3;
+  }
+}
+
+/* Móvil: 1 por fila */
+@media (max-width: 560px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-card.modern,
+  .kpi-card.modern:nth-child(n + 5) {
+    grid-column: span 1;
+  }
+}

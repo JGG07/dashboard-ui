@@ -1,0 +1,66 @@
+:host { display: block; }
+
+.header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.title .h{ font-weight:800; font-size:16px; }
+.title .s{ opacity:.75; font-size:12px; }
+
+.actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.search{ width: 380px; }
+
+.table-wrap{
+  overflow:auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+/* tabla dark */
+table{
+  width: 100%;
+  min-width: 1050px; /* muchas columnas */
+  background: transparent;
+}
+
+th, td{
+  color: #fff;
+}
+
+.cell-campaign{
+  max-width: 420px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* footer total */
+::ng-deep .mat-mdc-footer-row{
+  background: rgba(0,0,0,0.12);
+}
+::ng-deep .mat-mdc-footer-cell{
+  font-weight:800;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  color:#fff;
+}
+
+/* paginator dark (flechas visibles) */
+::ng-deep .mat-mdc-paginator{
+  --mdc-icon-button-icon-color: rgba(255,255,255,0.90);
+  --mdc-icon-button-disabled-icon-color: rgba(255,255,255,0.30);
+}
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button svg{
+  fill: rgba(255,255,255,0.90) !important;
+}
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button:disabled svg{
+  fill: rgba(255,255,255,0.30) !important;
+}

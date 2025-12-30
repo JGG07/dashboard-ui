@@ -1,0 +1,82 @@
+<div class="header">
+  <section>
+    <h3 class="kpi-title">{{ titleKpi }}</h3>
+  </section>
+
+  <div class="actions">
+    <mat-form-field appearance="outline" class="search" floatLabel="always">
+      <mat-label>Buscar</mat-label>
+      <input matInput #q (input)="applyFilter(q.value)" placeholder="Ej. Sitio Web, 42..." />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="exportCSV()">
+      <mat-icon>download</mat-icon>
+      Exportar
+    </button>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table mat-table [dataSource]="dataSource" matSort>
+
+    <ng-container matColumnDef="campaign">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Campaña</th>
+      <td mat-cell *matCellDef="let r" class="cell-campaign" [title]="r.campaign">{{ r.campaign }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>Total</strong></td>
+    </ng-container>
+
+    <ng-container matColumnDef="leads">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Leads</th>
+      <td mat-cell *matCellDef="let r">{{ r.leads }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>{{ totals.leads }}</strong></td>
+    </ng-container>
+
+    <ng-container matColumnDef="interesados">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Interesado</th>
+      <td mat-cell *matCellDef="let r">{{ r.interesados }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>{{ totals.interesados }}</strong></td>
+    </ng-container>
+
+    <ng-container matColumnDef="contactados">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Contactados</th>
+      <td mat-cell *matCellDef="let r">{{ r.contactados }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>{{ totals.contactados }}</strong></td>
+    </ng-container>
+
+    <ng-container matColumnDef="citas">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Cita</th>
+      <td mat-cell *matCellDef="let r">{{ r.citas }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>{{ totals.citas }}</strong></td>
+    </ng-container>
+
+    <ng-container matColumnDef="visitas">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Visita</th>
+      <td mat-cell *matCellDef="let r">{{ r.visitas }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>{{ totals.visitas }}</strong></td>
+    </ng-container>
+
+    <ng-container matColumnDef="negociaciones">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Negociaciones</th>
+      <td mat-cell *matCellDef="let r">{{ r.negociaciones }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>{{ totals.negociaciones }}</strong></td>
+    </ng-container>
+
+    <ng-container matColumnDef="apartados">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Apartados</th>
+      <td mat-cell *matCellDef="let r">{{ r.apartados }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>{{ totals.apartados }}</strong></td>
+    </ng-container>
+
+    <ng-container matColumnDef="ganados">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Ganados</th>
+      <td mat-cell *matCellDef="let r">{{ r.ganados }}</td>
+      <td mat-footer-cell *matFooterCellDef><strong>{{ totals.ganados }}</strong></td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: true"></tr>
+  </table>
+</div>
+
+<mat-paginator [pageSize]="5" [pageSizeOptions]="[5,10,25]"></mat-paginator>
